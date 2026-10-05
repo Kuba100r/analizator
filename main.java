@@ -2,12 +2,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 import java.util.ArrayList;  
-//dane to samochody osobowe w styczniu bez dostawczych do 3,5 t
-static void printArray(int[] array) {
-    for (int i = 1; i < array.length; i++) {
-        System.out.println(array[i]);
-    }
-}
 
 public class ConsoleColors {
     // Reset
@@ -24,13 +18,20 @@ public class ConsoleColors {
     public static final String WHITE = "\033[0;37m";   // WHITE
 }
 
-static void test(int[] array) {
-    int allCars = 0;
-    for (int i = 1; i < array.length; i++) {
-        allCars =+ array[i];
+//dane to samochody osobowe w styczniu bez dostawczych do 3,5 t
+static void printArray(ArrayList<Integer> array) {
+    for (int i = 0; i < array.size(); i++) {
+        System.out.println(array.get(i));
     }
-    int lastRegisteredCars = array[array.length - 1];
-    int diff = allCars / (array.length);
+}
+
+static void test(ArrayList<Integer> array) {
+    int allCars = 0;
+    for (int i = 0; i < array.size(); i++) {
+        allCars =+ array.get(i);
+    }
+    int lastRegisteredCars = array.get(array.size() - 1);
+    int diff = allCars / (array.size());
 
     System.out.print(Math.round((-(diff * 0.05) + diff) + lastRegisteredCars));
     System.out.print(" <-> ");
@@ -42,29 +43,15 @@ public static void main(String[] args) {
 
     File data = new File(args[0]);
     // String precision = (args.length > 1) ? args[1] : 0.05;
-    
-    int lines = 0;
-    try (Scanner testReader = new Scanner(data)) {
-        while (testReader.hasNextLine()) {
-            lines += 1;
-            testReader.nextLine();
-        }
-        testReader.close();
-
-    } catch (FileNotFoundException e) {
-        System.out.println("An error occurred.");
-    }
     // tworzenie arraya
-    int[] registeredCars = new int[lines + 1];
-    registeredCars[0] = 1; //testowa wartosc
+    ArrayList<Integer> registeredCars = new ArrayList<Integer>();
 
     //odczyt danych
-    int arrayLine = 0;
     try (Scanner reader = new Scanner(data)) {
         while (reader.hasNextLine()) {
             arrayLine += 1;
             String line = reader.nextLine();
-            registeredCars[arrayLine] = Integer.parseInt(line.substring(11, 16)); // automatyczne dobieranie dlugosci a najlepiej przerobic na csv
+            registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
         }
 
     } catch (FileNotFoundException e) {
