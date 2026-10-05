@@ -39,6 +39,61 @@ static void test(ArrayList<Integer> array) {
 
 }
 
+static void createGraph(ArrayList<Integer> array) {
+    String line5 = "45k ";
+    String line4 = "40k ";
+    String line3 = "35k ";
+    String line2 = "30k ";
+    String line1 = "25k ";
+    //for loop w for loopie zamist 5 for loopow :skull:
+    for (int i = 0; i < array.size(); i++) {
+        if (array.get(i) >= 45000) {
+            line5 += "█";
+        }
+        else {
+            line5 += " ";
+        }
+    }
+    for (int i = 0; i < array.size(); i++) {
+        if (array.get(i) >= 40000) {
+            line4 += "█";
+        }
+        else {
+            line4 += " ";
+        }
+    }
+    for (int i = 0; i < array.size(); i++) {
+        if (array.get(i) >= 35000) {
+            line3 += "█";
+        }
+        else {
+            line3 += " ";
+        }
+    }
+    for (int i = 0; i < array.size(); i++) {
+        if (array.get(i) >= 30000) {
+            line2 += "█";
+        }
+        else {
+            line2 += " ";
+        }
+    }
+    for (int i = 0; i < array.size(); i++) {
+        if (array.get(i) >= 25000) {
+            line1 += "█";
+        }
+        else {
+            line1 += " ";
+        }
+    }
+    
+    System.out.println(ConsoleColors.RED + line5);
+    System.out.println(ConsoleColors.YELLOW + line4);
+    System.out.println(ConsoleColors.GREEN + line3);
+    System.out.println(ConsoleColors.BLUE + line2);
+    System.out.println(ConsoleColors.PURPLE + line1);
+}
+
 public static void main(String[] args) {
 
     File data = new File(args[0]);
@@ -49,7 +104,6 @@ public static void main(String[] args) {
     //odczyt danych
     try (Scanner reader = new Scanner(data)) {
         while (reader.hasNextLine()) {
-            arrayLine += 1;
             String line = reader.nextLine();
             registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
         }
@@ -59,11 +113,12 @@ public static void main(String[] args) {
         e.printStackTrace();
     }
 
-    printArray(registeredCars);
+    // printArray(registeredCars);
     test(registeredCars);
     System.out.println("");
-    System.out.println(ConsoleColors.RED + "█████");
-    System.out.println(ConsoleColors.RESET + "█████");
-    System.out.println("▒▒▒▒▒");
+    createGraph(registeredCars);
+    // System.out.println(ConsoleColors.RED + "█████");
+    // System.out.println(ConsoleColors.RESET + "█████");
+    // System.out.println("▒▒▒▒▒");
     
 } 
