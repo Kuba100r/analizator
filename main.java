@@ -16,6 +16,8 @@ public class ConsoleColors {
     public static final String PURPLE = "\033[0;35m";  // PURPLE
     public static final String CYAN = "\033[0;36m";    // CYAN
     public static final String WHITE = "\033[0;37m";   // WHITE
+    public static final String ORANGE = "\033[38;5;208m";   // ORANGE
+
 }
 
 //dane to samochody osobowe w styczniu bez dostawczych do 3,5 t
@@ -25,73 +27,46 @@ static void printArray(ArrayList<Integer> array) {
     }
 }
 
-static void test(ArrayList<Integer> array) {
-    int allCars = 0;
-    for (int i = 0; i < array.size(); i++) {
-        allCars =+ array.get(i);
+static void newCalc(ArrayList<Integer> array) {
+    double alpha = 0.4;
+    double possibleRegisteredCars = array.get(0);
+    
+    for (int i = 1; i < array.size(); i++) {
+        possibleRegisteredCars = alpha * array.get(i) + (1 - alpha) * possibleRegisteredCars;
     }
-    int lastRegisteredCars = array.get(array.size() - 1);
-    int diff = allCars / (array.size());
 
-    System.out.print(Math.round((-(diff * 0.05) + diff) + lastRegisteredCars));
-    System.out.print(" <-> ");
-    System.out.print(Math.round(((diff * 0.05) + diff) + lastRegisteredCars));
+    System.out.println(ConsoleColors.WHITE + "Prognozowana ilość zarejestrowanych samochów ~" + Math.round(possibleRegisteredCars));
+}
 
+static String createLine(ArrayList<Integer> array, Integer Value) {
+    String line = Value + " ";
+
+    for (int i = 0; i < array.size(); i++) {
+        if (array.get(i) >= Value) {
+            line += "█";
+        }
+        else if (array.get(i) >= Value - 5000) {
+            line += "▒";
+        }
+        else {
+            line += " ";
+        }
+    }
+
+    return line;
 }
 
 static void createGraph(ArrayList<Integer> array) {
-    String line5 = "45k ";
-    String line4 = "40k ";
-    String line3 = "35k ";
-    String line2 = "30k ";
-    String line1 = "25k ";
-    //for loop w for loopie zamist 5 for loopow :skull:
-    for (int i = 0; i < array.size(); i++) {
-        if (array.get(i) >= 45000) {
-            line5 += "█";
-        }
-        else {
-            line5 += " ";
-        }
-    }
-    for (int i = 0; i < array.size(); i++) {
-        if (array.get(i) >= 40000) {
-            line4 += "█";
-        }
-        else {
-            line4 += " ";
-        }
-    }
-    for (int i = 0; i < array.size(); i++) {
-        if (array.get(i) >= 35000) {
-            line3 += "█";
-        }
-        else {
-            line3 += " ";
-        }
-    }
-    for (int i = 0; i < array.size(); i++) {
-        if (array.get(i) >= 30000) {
-            line2 += "█";
-        }
-        else {
-            line2 += " ";
-        }
-    }
-    for (int i = 0; i < array.size(); i++) {
-        if (array.get(i) >= 25000) {
-            line1 += "█";
-        }
-        else {
-            line1 += " ";
-        }
-    }
-    
-    System.out.println(ConsoleColors.RED + line5);
-    System.out.println(ConsoleColors.YELLOW + line4);
-    System.out.println(ConsoleColors.GREEN + line3);
-    System.out.println(ConsoleColors.BLUE + line2);
-    System.out.println(ConsoleColors.PURPLE + line1);
+
+    System.out.println(ConsoleColors.RED + createLine(array, 50000));
+    System.out.println(ConsoleColors.ORANGE + createLine(array, 45000));
+    System.out.println(ConsoleColors.YELLOW + createLine(array, 40000));
+    System.out.println(ConsoleColors.GREEN + createLine(array, 35000));
+    System.out.println(ConsoleColors.BLUE + createLine(array, 30000));
+    System.out.println(ConsoleColors.BLUE + createLine(array, 25000));
+    System.out.println(ConsoleColors.PURPLE + createLine(array, 20000));
+    System.out.println(ConsoleColors.PURPLE + createLine(array, 15000));
+
 }
 
 public static void main(String[] args) {
@@ -113,12 +88,8 @@ public static void main(String[] args) {
         e.printStackTrace();
     }
 
-    // printArray(registeredCars);
-    test(registeredCars);
+    newCalc(registeredCars);
     System.out.println("");
     createGraph(registeredCars);
-    // System.out.println(ConsoleColors.RED + "█████");
-    // System.out.println(ConsoleColors.RESET + "█████");
-    // System.out.println("▒▒▒▒▒");
     
 } 
