@@ -38,14 +38,14 @@ static void newCalc(ArrayList<Integer> array) {
     System.out.println(ConsoleColors.WHITE + "Prognozowana ilość zarejestrowanych samochów ~" + Math.round(possibleRegisteredCars));
 }
 
-static String createLine(ArrayList<Integer> array, Integer Value) {
+static String createLine(ArrayList<Integer> array, Integer Value, Integer scale) {
     String line = Value + " ";
 
     for (int i = 0; i < array.size(); i++) {
         if (array.get(i) >= Value) {
             line += "█";
         }
-        else if (array.get(i) >= Value - 5000) {
+        else if (array.get(i) >= Value - scale) {
             line += "▒";
         }
         else {
@@ -57,15 +57,21 @@ static String createLine(ArrayList<Integer> array, Integer Value) {
 }
 
 static void createGraph(ArrayList<Integer> array) {
+    int resoultion = 13;
+    int scale = 5000;
 
-    System.out.println(ConsoleColors.RED + createLine(array, 50000));
-    System.out.println(ConsoleColors.ORANGE + createLine(array, 45000));
-    System.out.println(ConsoleColors.YELLOW + createLine(array, 40000));
-    System.out.println(ConsoleColors.GREEN + createLine(array, 35000));
-    System.out.println(ConsoleColors.BLUE + createLine(array, 30000));
-    System.out.println(ConsoleColors.BLUE + createLine(array, 25000));
-    System.out.println(ConsoleColors.PURPLE + createLine(array, 20000));
-    System.out.println(ConsoleColors.PURPLE + createLine(array, 15000));
+    for (int i = resoultion; i >= 2; i--) {
+        System.out.println(ConsoleColors.CYAN + createLine(array, (i * scale), scale));
+    }
+
+    // System.out.println(ConsoleColors.RED + createLine(array, 50000));
+    // System.out.println(ConsoleColors.ORANGE + createLine(array, 45000));
+    // System.out.println(ConsoleColors.YELLOW + createLine(array, 40000));
+    // System.out.println(ConsoleColors.GREEN + createLine(array, 35000));
+    // System.out.println(ConsoleColors.BLUE + createLine(array, 30000));
+    // System.out.println(ConsoleColors.BLUE + createLine(array, 25000));
+    // System.out.println(ConsoleColors.PURPLE + createLine(array, 20000));
+    // System.out.println(ConsoleColors.PURPLE + createLine(array, 15000));
 
 }
 
