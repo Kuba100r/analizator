@@ -1,7 +1,7 @@
 import java.io.File;    
 import java.io.FileNotFoundException;
-import java.util.Scanner;
-import java.util.ArrayList;  
+import java.util.ArrayList;
+import java.util.Scanner;  
 
 public class ConsoleColors {
     // Reset
@@ -21,11 +21,6 @@ public class ConsoleColors {
 }
 
 //dane to samochody osobowe w styczniu bez dostawczych do 3,5 t
-static void printArray(ArrayList<Integer> array) {
-    for (int i = 0; i < array.size(); i++) {
-        System.out.println(array.get(i));
-    }
-}
 
 static void newCalc(ArrayList<Integer> array) {
     double alpha = 0.4;
@@ -39,7 +34,7 @@ static void newCalc(ArrayList<Integer> array) {
 }
 
 static String createLine(ArrayList<Integer> array, Integer Value, Integer scale) {
-    String line = Value + " ";
+    String line = String.format("[%5d]  ", Value);
 
     for (int i = 0; i < array.size(); i++) {
         if (array.get(i) >= Value) {
@@ -60,19 +55,23 @@ static void createGraph(ArrayList<Integer> array) {
     int resoultion = 13;
     int scale = 5000;
 
-    for (int i = resoultion; i >= 2; i--) {
-        System.out.println(ConsoleColors.CYAN + createLine(array, (i * scale), scale));
+    for (int i = resoultion; i >= 1; i--) {
+        String color = ConsoleColors.BLUE;
+        if (i >= (resoultion - Math.round((resoultion * 0.2)))) {
+            color = ConsoleColors.RED;
+        }
+        else if (i >= (resoultion - Math.round((resoultion * 0.4)))) {
+            color = ConsoleColors.ORANGE;
+        }
+        else if (i >= (resoultion - Math.round((resoultion * 0.6)))) {
+            color = ConsoleColors.YELLOW;
+        }
+        else if (i >= (resoultion - Math.round((resoultion * 0.8)))) {
+            color = ConsoleColors.GREEN;
+        }
+
+        System.out.println(color + createLine(array, (i * scale), scale));
     }
-
-    // System.out.println(ConsoleColors.RED + createLine(array, 50000));
-    // System.out.println(ConsoleColors.ORANGE + createLine(array, 45000));
-    // System.out.println(ConsoleColors.YELLOW + createLine(array, 40000));
-    // System.out.println(ConsoleColors.GREEN + createLine(array, 35000));
-    // System.out.println(ConsoleColors.BLUE + createLine(array, 30000));
-    // System.out.println(ConsoleColors.BLUE + createLine(array, 25000));
-    // System.out.println(ConsoleColors.PURPLE + createLine(array, 20000));
-    // System.out.println(ConsoleColors.PURPLE + createLine(array, 15000));
-
 }
 
 public static void main(String[] args) {
@@ -97,5 +96,10 @@ public static void main(String[] args) {
     newCalc(registeredCars);
     System.out.println("");
     createGraph(registeredCars);
+
+    Scanner op = new Scanner(System.in);
+    System.out.println("zgadzasz sie?");
+
+    String test = op.nextLine();
     
 } 
