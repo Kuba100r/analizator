@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;  
+import java.util.List;
 
 public class ConsoleColors {
     // Reset
@@ -74,32 +75,53 @@ static void createGraph(ArrayList<Integer> array) {
     }
 }
 
+static void commandMode(ArrayList<Integer> array) {
+    System.out.println(ConsoleColors.RESET);
+    Scanner scan = new Scanner(System.in);
+    System.out.println("?");
+    String op = scan.nextLine();
+    
+    switch (op) {
+        case "r":
+            newCalc(array);
+            System.out.println("");
+            createGraph(array);    
+            
+            break;
+        case "s":
+            System.out.println("tu beda ustawienia");
+    
+        default:
+            System.out.println("Możliwe operacje:");
+            System.out.println(ConsoleColors.RED + "r" + ConsoleColors.RESET + " - uruchom program");
+            System.out.println(ConsoleColors.RED + "s" + ConsoleColors.RESET + " - ustawienia programu");
+            commandMode(array);
+            break;
+    }
+
+    scan.close();
+}
+
 public static void main(String[] args) {
 
+    
     File data = new File(args[0]);
     // String precision = (args.length > 1) ? args[1] : 0.05;
     // tworzenie arraya
     ArrayList<Integer> registeredCars = new ArrayList<Integer>();
-
+    
     //odczyt danych
     try (Scanner reader = new Scanner(data)) {
         while (reader.hasNextLine()) {
             String line = reader.nextLine();
             registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
         }
-
+        
     } catch (FileNotFoundException e) {
         System.out.println("An error occurred.");
         e.printStackTrace();
     }
-
-    newCalc(registeredCars);
-    System.out.println("");
-    createGraph(registeredCars);
-
-    Scanner op = new Scanner(System.in);
-    System.out.println("zgadzasz sie?");
-
-    String test = op.nextLine();
+    
+    commandMode(registeredCars);
     
 } 
