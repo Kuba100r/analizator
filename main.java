@@ -120,9 +120,13 @@ public static void main(String[] args) {
         File data = new File(args[0]);
 
         try (Scanner reader = new Scanner(data)) {
+            if (reader.hasNextLine()) {
+                reader.nextLine();
+            }
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
-                registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
+                String[] columns = line.split(",");
+                registeredCars.add(Integer.parseInt(columns[1]));
             }
             //run
             commandMode(registeredCars);
