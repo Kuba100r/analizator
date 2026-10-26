@@ -76,52 +76,63 @@ static void createGraph(ArrayList<Integer> array) {
 }
 
 static void commandMode(ArrayList<Integer> array) {
-    System.out.println(ConsoleColors.RESET);
     Scanner scan = new Scanner(System.in);
-    System.out.println("?");
-    String op = scan.nextLine();
+    String op = " ";
     
-    switch (op) {
+    while (!op.equals("q")) {
+        System.out.println(ConsoleColors.RESET + "Enter by pokazać dostępne polecenia");
+        op = scan.nextLine();
+
+        switch (op) {
         case "r":
             newCalc(array);
             System.out.println("");
             createGraph(array);    
-            
             break;
+
         case "s":
             System.out.println("tu beda ustawienia");
-    
+            break;
+
+        case "q":
+            System.out.println("Zamykanie programu...");            
+            break;
+
         default:
             System.out.println("Możliwe operacje:");
             System.out.println(ConsoleColors.RED + "r" + ConsoleColors.RESET + " - uruchom program");
             System.out.println(ConsoleColors.RED + "s" + ConsoleColors.RESET + " - ustawienia programu");
-            commandMode(array);
+            System.out.println(ConsoleColors.RED + "q" + ConsoleColors.RESET + " - zamykanie programu");
             break;
-    }
 
+        }
+    }
     scan.close();
 }
 
 public static void main(String[] args) {
 
-    
-    File data = new File(args[0]);
-    // String precision = (args.length > 1) ? args[1] : 0.05;
-    // tworzenie arraya
+    File setting = new File("./settings.txt");
+
     ArrayList<Integer> registeredCars = new ArrayList<Integer>();
-    
-    //odczyt danych
-    try (Scanner reader = new Scanner(data)) {
-        while (reader.hasNextLine()) {
-            String line = reader.nextLine();
-            registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
+
+    if (args.length > 0) {
+        File data = new File(args[0]);
+
+        try (Scanner reader = new Scanner(data)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
         }
         
-    } catch (FileNotFoundException e) {
-        System.out.println("An error occurred.");
-        e.printStackTrace();
+    } else {
+        System.out.println("Brak scieżki pliku");
     }
-    
+
     commandMode(registeredCars);
     
 } 
