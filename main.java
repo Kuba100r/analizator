@@ -124,15 +124,14 @@ public static void main(String[] args) {
                 String line = reader.nextLine();
                 registeredCars.add(Integer.parseInt(line.substring(11, 16)));// automatyczne dobieranie dlugosci a najlepiej przerobic na csv
             }
+            //run
+            commandMode(registeredCars);
         } catch (FileNotFoundException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
+            System.out.println("Nie znaleziono pliku");
         }
         
     } else {
-        System.out.println("Brak scieżki pliku");
+        System.out.println("Nie podano pliku");
     }
-
-    commandMode(registeredCars);
     
 } 
