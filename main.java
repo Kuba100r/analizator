@@ -3,6 +3,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;  
 import java.util.List;
+import java.util.Collections;
 
 public class ConsoleColors {
     // Reset
@@ -23,12 +24,19 @@ public class ConsoleColors {
 
 //dane to samochody osobowe w styczniu bez dostawczych do 3,5 t
 
+public class Settings {
+
+    public static double alpha = 0.4;
+    public static int resoultion = 13;
+    public static int scale = 5000; //auto
+    
+}
+
 static void newCalc(ArrayList<Integer> array) {
-    double alpha = 0.4;
     double possibleRegisteredCars = array.get(0);
     
     for (int i = 1; i < array.size(); i++) {
-        possibleRegisteredCars = alpha * array.get(i) + (1 - alpha) * possibleRegisteredCars;
+        possibleRegisteredCars = Settings.alpha * array.get(i) + (1 - Settings.alpha) * possibleRegisteredCars;
     }
 
     System.out.println(ConsoleColors.WHITE + "Prognozowana ilość zarejestrowanych samochów ~" + Math.round(possibleRegisteredCars));
@@ -53,21 +61,22 @@ static String createLine(ArrayList<Integer> array, Integer Value, Integer scale)
 }
 
 static void createGraph(ArrayList<Integer> array) {
-    int resoultion = 13;
-    int scale = 5000;
 
-    for (int i = resoultion; i >= 1; i--) {
+    int highestValue = Collections.max(array);
+    int scale = highestValue / Settings.resoultion;
+
+    for (int i = Settings.resoultion; i >= 1; i--) {
         String color = ConsoleColors.BLUE;
-        if (i >= (resoultion - Math.round((resoultion * 0.2)))) {
+        if (i >= (Settings.resoultion - Math.round((Settings.resoultion * 0.2)))) {
             color = ConsoleColors.RED;
         }
-        else if (i >= (resoultion - Math.round((resoultion * 0.4)))) {
+        else if (i >= (Settings.resoultion - Math.round((Settings.resoultion * 0.4)))) {
             color = ConsoleColors.ORANGE;
         }
-        else if (i >= (resoultion - Math.round((resoultion * 0.6)))) {
+        else if (i >= (Settings.resoultion - Math.round((Settings.resoultion * 0.6)))) {
             color = ConsoleColors.YELLOW;
         }
-        else if (i >= (resoultion - Math.round((resoultion * 0.8)))) {
+        else if (i >= (Settings.resoultion - Math.round((Settings.resoultion * 0.8)))) {
             color = ConsoleColors.GREEN;
         }
 
@@ -111,8 +120,6 @@ static void commandMode(ArrayList<Integer> array) {
 }
 
 public static void main(String[] args) {
-
-    File setting = new File("./settings.txt");
 
     ArrayList<Integer> registeredCars = new ArrayList<Integer>();
 
