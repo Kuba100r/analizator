@@ -19,6 +19,9 @@ public class ConsoleColors {
     public static final String CYAN = "\033[0;36m";    // CYAN
     public static final String WHITE = "\033[0;37m";   // WHITE
     public static final String ORANGE = "\033[38;5;208m";   // ORANGE
+    public static final String DARK_GRAY = "\033[1;30m";
+    public static final String GRAY = "\033[0;37m";
+    public static final String LIGHT_GRAY = "\033[1;37m";
 
 }
 
@@ -28,11 +31,10 @@ public class Settings {
 
     public static double alpha = 0.4;
     public static int resoultion = 13;
-    public static int scale = 5000; //auto
     
 }
 
-static void newCalc(ArrayList<Integer> array) {
+static int newCalc(ArrayList<Integer> array) {
     double possibleRegisteredCars = array.get(0);
     
     for (int i = 1; i < array.size(); i++) {
@@ -40,7 +42,9 @@ static void newCalc(ArrayList<Integer> array) {
     }
 
     System.out.println(ConsoleColors.WHITE + "Prognozowana ilość zarejestrowanych samochów ~" + Math.round(possibleRegisteredCars));
+    return (int)  Math.round(possibleRegisteredCars);
 }
+
 
 static String createLine(ArrayList<Integer> array, Integer Value, Integer scale) {
     String line = String.format("[%5d]  ", Value);
@@ -104,7 +108,8 @@ static void commandMode(ArrayList<Integer> array) {
             break;
 
         case "q":
-            System.out.println("Zamykanie programu...");            
+            System.out.println("Zamykanie programu...");
+            System.out.println(ConsoleColors.RESET);
             break;
 
         default:
@@ -143,6 +148,6 @@ public static void main(String[] args) {
         
     } else {
         System.out.println("Nie podano pliku");
-    }
-    
+    }  
+
 } 
