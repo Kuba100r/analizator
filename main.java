@@ -1,7 +1,10 @@
 import java.io.File;    
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Scanner;  
+import java.util.Scanner;
+
+import javax.print.attribute.SetOfIntegerSyntax;
+
 import java.util.List;
 import java.util.Collections;
 
@@ -88,6 +91,40 @@ static void createGraph(ArrayList<Integer> array) {
     }
 }
 
+static void settingsMenu() {
+    Scanner scan = new Scanner(System.in);
+    String op = " ";
+    while (!op.equals("q")) {
+        
+        System.out.println(ConsoleColors.PURPLE + "(opcja)" + ConsoleColors.BLUE + " - (wartości przyjmowane) (Domyślna wartość)");
+        System.out.println(ConsoleColors.RED + "a" + ConsoleColors.RESET + " - alpha (0.1 <-> 0.8) (0.4)");
+        System.out.println(ConsoleColors.RED + "h" + ConsoleColors.RESET + " - wysokość (3 <-> 5000) (13)");
+        // System.out.println(ConsoleColors.RED + "s" + ConsoleColors.RESET + " - skala (1 <-> 20000) (domyślnie automatyczna)");
+        System.out.println(ConsoleColors.RED + "q" + ConsoleColors.RESET + " - powrót");
+        op = scan.nextLine();
+
+        switch (op) {
+            case "a":
+                Scanner alphaScanner = new Scanner(System.in);
+                double newAlpha = Double.parseDouble(alphaScanner.nextLine()); 
+                Settings.alpha = newAlpha;
+                System.out.println("alpha zmieniona na " + ConsoleColors.GREEN + newAlpha);
+                alphaScanner.close();
+                break;
+            
+            case "h":
+                Scanner heightScanner = new Scanner(System.in);
+                int newHeight = Integer.parseInt(heightScanner.nextLine()); 
+                Settings.resoultion = newHeight;
+                System.out.println("wysokość zmieniona na " + ConsoleColors.GREEN + newHeight);
+                break;
+            default:
+                break;
+        }
+    }
+    scan.close();
+}
+
 static void commandMode(ArrayList<Integer> array) {
     Scanner scan = new Scanner(System.in);
     String op = " ";
@@ -104,7 +141,7 @@ static void commandMode(ArrayList<Integer> array) {
             break;
 
         case "s":
-            System.out.println("tu beda ustawienia");
+            settingsMenu();
             break;
 
         case "q":
